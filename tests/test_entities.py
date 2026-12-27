@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import asyncio
 from datetime import timedelta
 
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers import issue_registry as ir
 from homeassistant.util import dt as dt_util
 from pytest_homeassistant_custom_component.common import async_capture_events, async_fire_time_changed
 
@@ -144,6 +146,33 @@ async def test_a_calendar_that_cannot_be_read_changes_nothing(hass: HomeAssistan
     async_fire_time_changed(hass, dt_util.utcnow())
     await hass.async_block_till_done()
     assert hass.states.get("sensor.heed").attributes["ok"] is True
+
+
+async def test_a_refresh_still_reading_when_the_entry_unloads_starts_nothing_new(hass: HomeAssistant, site) -> None:
+    await calendar_event(hass, CALENDAR, "Ivy - Out", "2027-01-11", "2027-01-13")
+    await calendar_event(hass, CALENDAR, "Whoever - Wherever", "2027-01-11", "2027-01-12")
+    coordinator = await setup_entry(hass)
+    assert len(ir.async_get(hass).issues) == 1
+    entity = hass.data["calendar"].get_entity(CALENDAR)
+    original = entity.async_get_events
+    reading, release = asyncio.Event(), asyncio.Event()
+
+    async def slow(*args, **kwargs):
+        reading.set()
+        await release.wait()
+        return await original(*args, **kwargs)
+
+    entity.async_get_events = slow
+    task = hass.async_create_task(coordinator.async_refresh())
+    await reading.wait()
+    assert await hass.config_entries.async_unload(coordinator.config_entry.entry_id)
+    release.set()
+    await task
+    await hass.async_block_till_done()
+
+    # Nothing is left to fire on an entry that has gone, and its repair does not come back.
+    assert coordinator._unsub_boundary is None
+    assert not ir.async_get(hass).issues
 
 
 async def test_setup_waits_when_the_calendar_is_not_there_yet(hass: HomeAssistant, site) -> None:

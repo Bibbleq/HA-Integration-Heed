@@ -117,6 +117,7 @@ class HeedCoordinator(DataUpdateCoordinator[Resolution]):
         self.resolved_at: datetime | None = None
         self._issues: set[str] = set()
         self._unsub_boundary: CALLBACK_TYPE | None = None
+        self._stopped = False
         self._last_suggestion_scan: datetime | None = None
 
     # ---- settings -------------------------------------------------------------------------------------------------
@@ -259,7 +260,13 @@ class HeedCoordinator(DataUpdateCoordinator[Resolution]):
 
         if watched:
             self.config_entry.async_on_unload(async_track_state_change_event(self.hass, list(watched), _changed))
-        self.config_entry.async_on_unload(self._cancel_boundary)
+        self.config_entry.async_on_unload(self._stop)
+
+    @callback
+    def _stop(self) -> None:
+        """The entry is unloading: a refresh still reading the calendar must not start anything new."""
+        self._stopped = True
+        self._cancel_boundary()
 
     @callback
     def _cancel_boundary(self) -> None:
@@ -297,6 +304,9 @@ class HeedCoordinator(DataUpdateCoordinator[Resolution]):
             self.resolved_at = now
 
         resolution = resolve(self.events, self.vocab, now, midday=self.midday)
+        if self._stopped:
+            # Unloaded while the calendar was being read: no events, repairs, room changes or timers from here.
+            return resolution
         previous = self.data
         if previous is not None and previous.now != resolution.now:
             self.hass.bus.async_fire(
