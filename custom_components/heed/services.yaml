@@ -1,0 +1,121 @@
+add:
+  fields:
+    subject:
+      required: true
+      example: Ivy
+      selector:
+        text:
+    kind:
+      required: true
+      example: Out
+      selector:
+        text:
+    start_date:
+      example: "2027-01-14"
+      selector:
+        date:
+    end_date:
+      example: "2027-01-16"
+      selector:
+        date:
+    start:
+      example: "2027-01-14 18:00:00"
+      selector:
+        datetime:
+    end:
+      example: "2027-01-14 23:30:00"
+      selector:
+        datetime:
+    note:
+      example: Work trip to London
+      selector:
+        text:
+          multiline: true
+
+end:
+  fields:
+    subject:
+      example: Ivy
+      selector:
+        text:
+    kind:
+      example: Out
+      selector:
+        text:
+    uid:
+      selector:
+        text:
+
+remove:
+  fields:
+    uid:
+      required: true
+      selector:
+        text:
+
+query:
+  fields:
+    at:
+      example: "2027-01-15 12:00:00"
+      selector:
+        datetime:
+
+suggest:
+  fields:
+    subject:
+      required: true
+      example: Adam
+      selector:
+        text:
+    kind:
+      required: true
+      example: Out
+      selector:
+        text:
+    start_date:
+      example: "2027-02-03"
+      selector:
+        date:
+    end_date:
+      example: "2027-02-04"
+      selector:
+        date:
+    start:
+      selector:
+        datetime:
+    end:
+      selector:
+        datetime:
+    source:
+      example: Assistant
+      selector:
+        text:
+    reason:
+      example: Flight to Seattle on the family calendar
+      selector:
+        text:
+          multiline: true
+
+accept_suggestion:
+  fields:
+    suggestion_id:
+      required: true
+      selector:
+        text:
+
+dismiss_suggestion:
+  fields:
+    suggestion_id:
+      required: true
+      selector:
+        text:
+
+reapply_room_plans:
+  fields:
+    rooms:
+      example: Office
+      selector:
+        text:
+          multiple: true
+
+refresh:

@@ -1,0 +1,23 @@
+{
+  "domain": "heed",
+  "name": "Heed",
+  "after_dependencies": [
+    "input_select",
+    "local_calendar",
+    "select"
+  ],
+  "codeowners": [
+    "@Bibbleq"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "calendar"
+  ],
+  "documentation": "https://github.com/Bibbleq/HA-Integration-Heed",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/Bibbleq/HA-Integration-Heed/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

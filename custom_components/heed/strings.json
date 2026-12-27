@@ -1,0 +1,480 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Heed",
+        "description": "Pick the calendar that holds the exceptions to the normal week. People, groups, rooms and systems are added afterwards from the integration's page, and can be changed there at any time.",
+        "data": {
+          "calendars": "Exceptions calendar",
+          "suggestion_calendars": "Calendars to take suggestions from",
+          "person_entities": "People to start with"
+        },
+        "data_description": {
+          "calendars": "Events are read from every calendar listed. New events are added to the first one.",
+          "suggestion_calendars": "A title in these calendars that reads as an exception is offered as a suggestion. Nothing is ever added from them without a yes.",
+          "person_entities": "One person is created for each, named after their first name. Optional."
+        }
+      }
+    },
+    "error": {
+      "no_calendar": "Pick at least one calendar."
+    },
+    "abort": {
+      "single_instance_allowed": "Heed is already set up. Change it from its page."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Settings",
+        "description": "The calendars, the timing, and the words each built-in kind answers to. Type a word and press Enter to add it; remove one with its cross.",
+        "data": {
+          "calendars": "Exceptions calendar",
+          "suggestion_calendars": "Calendars to take suggestions from",
+          "lookahead_days": "Look ahead",
+          "refresh_minutes": "Re-read the calendar every",
+          "midday": "A timed event counts for a day if it covers",
+          "ignore_prefixes": "Ignore titles starting with",
+          "aliases_out": "Words for a person being Out",
+          "aliases_off": "Words for a person being Off (work or school)",
+          "aliases_up_late": "Words for a person being Up late",
+          "aliases_guests": "Words for a room having Guests",
+          "aliases_in_use": "Words for a room being In use",
+          "aliases_not_in_use": "Words for a room being Not in use",
+          "aliases_system_off": "Words for a system being Off"
+        },
+        "data_description": {
+          "calendars": "Events are read from every calendar listed. New events are added to the first one.",
+          "suggestion_calendars": "A title in these calendars that reads as an exception is offered as a suggestion, never added.",
+          "lookahead_days": "How far ahead events are read. Suggestions and the query action see this far.",
+          "midday": "Decides which days a part-day event belongs to. An all-day event counts for every day it covers.",
+          "ignore_prefixes": "A title starting with one of these is a note for people and is skipped without a repair.",
+          "aliases_out": "Out means away. When everyone who counts is out, the place is planned empty.",
+          "aliases_off": "Off means at home when they would normally be at work or school."
+        }
+      }
+    },
+    "error": {
+      "no_calendar": "Pick at least one calendar."
+    }
+  },
+  "config_subentries": {
+    "person": {
+      "initiate_flow": {
+        "user": "Add person",
+        "reconfigure": "Edit person"
+      },
+      "entry_type": "Person",
+      "step": {
+        "user": {
+          "title": "Add a person",
+          "data": {
+            "name": "Name",
+            "aliases": "Also known as",
+            "person_entity": "Person entity",
+            "counts_for_empty": "Counts towards planned empty"
+          },
+          "data_description": {
+            "name": "The name used in calendar titles, such as Ivy in \"Ivy - Out\".",
+            "aliases": "Other names that mean the same person. Type one and press Enter.",
+            "person_entity": "Optional, for automations that want to compare the plan with presence.",
+            "counts_for_empty": "Turn off for someone who does not need to be out for the place to count as planned empty."
+          }
+        },
+        "reconfigure": {
+          "title": "Edit a person",
+          "data": {
+            "name": "Name",
+            "aliases": "Also known as",
+            "person_entity": "Person entity",
+            "counts_for_empty": "Counts towards planned empty"
+          },
+          "data_description": {
+            "name": "The name used in calendar titles, such as Ivy in \"Ivy - Out\".",
+            "aliases": "Other names that mean the same person. Type one and press Enter.",
+            "person_entity": "Optional, for automations that want to compare the plan with presence.",
+            "counts_for_empty": "Turn off for someone who does not need to be out for the place to count as planned empty."
+          }
+        }
+      },
+      "error": {
+        "name_empty": "Give a name.",
+        "name_taken": "Another person, group, room or system already uses that name.",
+        "alias_taken": "Another person, group, room or system already uses one of those names."
+      },
+      "abort": {
+        "reconfigure_successful": "Saved."
+      }
+    },
+    "group": {
+      "initiate_flow": {
+        "user": "Add group",
+        "reconfigure": "Edit group"
+      },
+      "entry_type": "Group",
+      "step": {
+        "user": {
+          "title": "Add a group",
+          "description": "A group stands for several people at once: \"Family - Out\" is the same as an Out for each member.",
+          "data": {
+            "name": "Name",
+            "aliases": "Also known as",
+            "members": "Members"
+          }
+        },
+        "reconfigure": {
+          "title": "Edit a group",
+          "description": "A group stands for several people at once: \"Family - Out\" is the same as an Out for each member.",
+          "data": {
+            "name": "Name",
+            "aliases": "Also known as",
+            "members": "Members"
+          }
+        }
+      },
+      "error": {
+        "name_empty": "Give a name.",
+        "name_taken": "Another person, group, room or system already uses that name.",
+        "alias_taken": "Another person, group, room or system already uses one of those names.",
+        "no_members": "Pick at least one person."
+      },
+      "abort": {
+        "reconfigure_successful": "Saved."
+      }
+    },
+    "room": {
+      "initiate_flow": {
+        "user": "Add room",
+        "reconfigure": "Edit room"
+      },
+      "entry_type": "Room",
+      "step": {
+        "user": {
+          "title": "Add a room",
+          "description": "Who uses the room decides its plan when nothing is said about the room itself: everyone who uses it out makes it empty, any of them off makes it a home day. Pick a select to have the plan applied; the next page asks which of its options to use.",
+          "data": {
+            "name": "Name",
+            "aliases": "Also known as",
+            "users": "Used by",
+            "select_entity": "Select to drive"
+          },
+          "data_description": {
+            "users": "Leave empty for a room nobody's absence should change.",
+            "select_entity": "Usually the room's heating profile. Leave empty to only report the plan."
+          }
+        },
+        "reconfigure": {
+          "title": "Edit a room",
+          "description": "Who uses the room decides its plan when nothing is said about the room itself: everyone who uses it out makes it empty, any of them off makes it a home day. Pick a select to have the plan applied; the next page asks which of its options to use.",
+          "data": {
+            "name": "Name",
+            "aliases": "Also known as",
+            "users": "Used by",
+            "select_entity": "Select to drive"
+          },
+          "data_description": {
+            "users": "Leave empty for a room nobody's absence should change.",
+            "select_entity": "Usually the room's heating profile. Leave empty to only report the plan."
+          }
+        },
+        "options": {
+          "title": "Options for {room}",
+          "description": "Which option of {select} to use in each case. It has: {options}. Leave a case blank to use the normal-day option for it.",
+          "data": {
+            "option_normal": "A normal day",
+            "option_guests": "Guests are staying",
+            "option_empty": "Everyone who uses it is out",
+            "option_home_day": "Someone who uses it is off (at home)",
+            "option_not_in_use": "The room is not in use"
+          },
+          "data_description": {
+            "option_home_day": "The profile for a day at home, such as Holiday.",
+            "option_empty": "Leave blank to leave an empty room to whatever already handles nobody being in."
+          }
+        }
+      },
+      "error": {
+        "name_empty": "Give a name.",
+        "name_taken": "Another person, group, room or system already uses that name.",
+        "alias_taken": "Another person, group, room or system already uses one of those names."
+      },
+      "abort": {
+        "reconfigure_successful": "Saved."
+      }
+    },
+    "system": {
+      "initiate_flow": {
+        "user": "Add system",
+        "reconfigure": "Edit system"
+      },
+      "entry_type": "System",
+      "step": {
+        "user": {
+          "title": "Add a system",
+          "description": "Something that can be told to stand down for a while, such as the conservatory floor: \"Conservatory - Off\". The integration reports it; the automation that runs the system decides what off means.",
+          "data": {
+            "name": "Name",
+            "aliases": "Also known as"
+          }
+        },
+        "reconfigure": {
+          "title": "Edit a system",
+          "data": {
+            "name": "Name",
+            "aliases": "Also known as"
+          }
+        }
+      },
+      "error": {
+        "name_empty": "Give a name.",
+        "name_taken": "Another person, group, room or system already uses that name.",
+        "alias_taken": "Another person, group, room or system already uses one of those names."
+      },
+      "abort": {
+        "reconfigure_successful": "Saved."
+      }
+    },
+    "kind": {
+      "initiate_flow": {
+        "user": "Add kind",
+        "reconfigure": "Edit kind"
+      },
+      "entry_type": "Extra kind",
+      "step": {
+        "user": {
+          "title": "Add a kind",
+          "description": "A new word for calendar titles, such as \"Working late\". The integration reads it and reports it; it gives it no meaning of its own, so an automation decides what it does.",
+          "data": {
+            "name": "Name",
+            "aliases": "Also known as",
+            "applies_to": "Can be said about"
+          }
+        },
+        "reconfigure": {
+          "title": "Edit a kind",
+          "data": {
+            "name": "Name",
+            "aliases": "Also known as",
+            "applies_to": "Can be said about"
+          }
+        }
+      },
+      "error": {
+        "name_empty": "Give a name.",
+        "name_taken": "Another extra kind already uses that name.",
+        "alias_taken": "Another extra kind already uses one of those names.",
+        "no_applies_to": "Pick at least one."
+      },
+      "abort": {
+        "reconfigure_successful": "Saved."
+      }
+    }
+  },
+  "selector": {
+    "applies_to": {
+      "options": {
+        "person": "People and groups",
+        "room": "Rooms",
+        "system": "Systems"
+      }
+    }
+  },
+  "issues": {
+    "unrecognised_title": {
+      "title": "Heed cannot read \"{title}\"",
+      "description": "The calendar event \"{title}\" ({when}) is being ignored: {reason}.\n\nRename the event to `Subject - Kind` (for example `Ivy - Out` or `Office - Guests`), add the missing name from the Heed page, or start the title with `Note` if it is only a reminder for people. This repair clears itself once the title reads or the event has passed."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "summary": {
+        "name": "Heed"
+      },
+      "person": {
+        "state": {
+          "normal": "Normal",
+          "out": "Out",
+          "off": "Off"
+        }
+      },
+      "room": {
+        "state": {
+          "normal": "Normal",
+          "guests": "Guests",
+          "in_use": "In use",
+          "not_in_use": "Not in use",
+          "empty": "Empty",
+          "home_day": "Home day",
+          "profile": "Profile set by the calendar"
+        }
+      },
+      "planned_return": {
+        "name": "Planned return"
+      },
+      "suggestions": {
+        "name": "Suggestions"
+      }
+    },
+    "binary_sensor": {
+      "planned_empty": {
+        "name": "Planned empty"
+      }
+    },
+    "switch": {
+      "apply_room_plans": {
+        "name": "Apply room plans"
+      }
+    },
+    "button": {
+      "reapply_room_plans": {
+        "name": "Reapply room plans"
+      }
+    }
+  },
+  "services": {
+    "add": {
+      "name": "Add an exception",
+      "description": "Adds an event to the exceptions calendar. Give dates for whole days, or a start and end time for part of a day.",
+      "fields": {
+        "subject": {
+          "name": "Subject",
+          "description": "A person, group, room or system by name, such as Ivy, Family or Office."
+        },
+        "kind": {
+          "name": "Kind",
+          "description": "What is different: Out, Off, Up late, Guests, In use, Not in use, a room's profile name, or an extra kind."
+        },
+        "start_date": {
+          "name": "First day",
+          "description": "For whole days. Today if only a last day is given."
+        },
+        "end_date": {
+          "name": "Last day",
+          "description": "For whole days, included. The same as the first day if left out."
+        },
+        "start": {
+          "name": "Start",
+          "description": "For part of a day. Now if only an end is given."
+        },
+        "end": {
+          "name": "End",
+          "description": "For part of a day. For a trip, the time people are home again."
+        },
+        "note": {
+          "name": "Note",
+          "description": "Kept in the event's description."
+        }
+      }
+    },
+    "end": {
+      "name": "End an exception now",
+      "description": "Ends what is running now for a subject (and kind), or one event by its id. A part-day event stops at this minute; a whole-day event stops covering today.",
+      "fields": {
+        "subject": {
+          "name": "Subject",
+          "description": "Whose exception to end."
+        },
+        "kind": {
+          "name": "Kind",
+          "description": "Narrows it to one kind. Left out, every running exception for the subject ends."
+        },
+        "uid": {
+          "name": "Event id",
+          "description": "The uid from the query action, to end exactly one event."
+        }
+      }
+    },
+    "remove": {
+      "name": "Remove an exception",
+      "description": "Deletes one event from the exceptions calendar by its id.",
+      "fields": {
+        "uid": {
+          "name": "Event id",
+          "description": "The uid from the query action."
+        }
+      }
+    },
+    "query": {
+      "name": "Query",
+      "description": "Returns everything the calendar says, now or at another moment inside the look-ahead: who is out or off, each room's plan, the events with their ids, unread titles, suggestions waiting and the vocabulary.",
+      "fields": {
+        "at": {
+          "name": "At",
+          "description": "The moment to answer for. Now if left out."
+        }
+      }
+    },
+    "suggest": {
+      "name": "Suggest an exception",
+      "description": "Files a suggestion for a person to accept or dismiss. Nothing changes until it is accepted. A suggestion already filed, dismissed before or already in the calendar is not filed again.",
+      "fields": {
+        "subject": {
+          "name": "Subject",
+          "description": "A person, group, room or system by name."
+        },
+        "kind": {
+          "name": "Kind",
+          "description": "What is different."
+        },
+        "start_date": {
+          "name": "First day",
+          "description": "For whole days."
+        },
+        "end_date": {
+          "name": "Last day",
+          "description": "For whole days, included."
+        },
+        "start": {
+          "name": "Start",
+          "description": "For part of a day."
+        },
+        "end": {
+          "name": "End",
+          "description": "For part of a day."
+        },
+        "source": {
+          "name": "Source",
+          "description": "Who is suggesting it, such as the name of an assistant."
+        },
+        "reason": {
+          "name": "Reason",
+          "description": "Why, in a sentence, shown with the suggestion."
+        }
+      }
+    },
+    "accept_suggestion": {
+      "name": "Accept a suggestion",
+      "description": "Adds the suggested exception to the calendar.",
+      "fields": {
+        "suggestion_id": {
+          "name": "Suggestion id",
+          "description": "From the suggestions sensor or the query action."
+        }
+      }
+    },
+    "dismiss_suggestion": {
+      "name": "Dismiss a suggestion",
+      "description": "Drops the suggestion and remembers it, so the same one is not offered again.",
+      "fields": {
+        "suggestion_id": {
+          "name": "Suggestion id",
+          "description": "From the suggestions sensor or the query action."
+        }
+      }
+    },
+    "reapply_room_plans": {
+      "name": "Reapply room plans",
+      "description": "Puts rooms' selects on their plan now, whatever was changed by hand. Works whether or not the Apply room plans switch is on.",
+      "fields": {
+        "rooms": {
+          "name": "Rooms",
+          "description": "Room names. Every room if left out."
+        }
+      }
+    },
+    "refresh": {
+      "name": "Refresh",
+      "description": "Re-reads the calendars now, and scans the suggestion calendars."
+    }
+  }
+}

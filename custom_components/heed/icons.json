@@ -1,0 +1,32 @@
+{
+  "entity": {
+    "sensor": {
+      "summary": { "default": "mdi:calendar-alert" },
+      "person": { "default": "mdi:account-clock", "state": { "normal": "mdi:account", "out": "mdi:account-arrow-right", "off": "mdi:account-heart" } },
+      "room": { "default": "mdi:door" },
+      "system": { "default": "mdi:cog-pause" },
+      "planned_return": { "default": "mdi:home-import-outline" },
+      "suggestions": { "default": "mdi:lightbulb-question" }
+    },
+    "binary_sensor": {
+      "planned_empty": { "default": "mdi:home-account", "state": { "on": "mdi:home-export-outline" } }
+    },
+    "switch": {
+      "apply_room_plans": { "default": "mdi:calendar-sync" }
+    },
+    "button": {
+      "reapply_room_plans": { "default": "mdi:calendar-refresh" }
+    }
+  },
+  "services": {
+    "add": { "service": "mdi:calendar-plus" },
+    "end": { "service": "mdi:calendar-end" },
+    "remove": { "service": "mdi:calendar-remove" },
+    "query": { "service": "mdi:calendar-search" },
+    "suggest": { "service": "mdi:lightbulb-on" },
+    "accept_suggestion": { "service": "mdi:check" },
+    "dismiss_suggestion": { "service": "mdi:close" },
+    "reapply_room_plans": { "service": "mdi:calendar-refresh" },
+    "refresh": { "service": "mdi:refresh" }
+  }
+}
