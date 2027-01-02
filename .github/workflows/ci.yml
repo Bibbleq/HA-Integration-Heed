@@ -37,5 +37,3 @@ jobs:
       - uses: hacs/action@main
         with:
           category: integration
-          # No icon yet: remove this line once custom_components/heed/brand holds one
-          ignore: brands
